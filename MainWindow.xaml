@@ -1,0 +1,41 @@
+﻿<Window x:Class="ScreenTranslator.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Screen Translator"
+        Height="500"
+        Width="900"
+        Topmost="True">
+    <Grid Margin="8">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Status / Settings -->
+        <StackPanel Orientation="Horizontal" Grid.Row="0" Margin="0,0,0,8">
+            <TextBlock Text="Capture: Win+Shift+S   Hotkey: Ctrl+Alt+T" 
+                       VerticalAlignment="Center"/>
+            <TextBlock Text="   Target lang:" Margin="16,0,4,0" VerticalAlignment="Center"/>
+            <TextBox x:Name="TargetLangTextBox" Width="40" Text="vi" VerticalAlignment="Center"/>
+            <TextBlock Text="   " />
+            <TextBlock x:Name="StatusText" VerticalAlignment="Center" />
+        </StackPanel>
+
+        <!-- Original text -->
+        <GroupBox Header="Original (OCR)" Grid.Row="1" Margin="0,0,0,4">
+            <TextBox x:Name="OriginalBox"
+                     AcceptsReturn="True"
+                     TextWrapping="Wrap"
+                     VerticalScrollBarVisibility="Auto" />
+        </GroupBox>
+
+        <!-- Translated text -->
+        <GroupBox Header="Translated" Grid.Row="2">
+            <TextBox x:Name="TranslatedBox"
+                     AcceptsReturn="True"
+                     TextWrapping="Wrap"
+                     VerticalScrollBarVisibility="Auto" />
+        </GroupBox>
+    </Grid>
+</Window>
